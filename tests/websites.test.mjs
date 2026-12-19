@@ -9,6 +9,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const sites = {
   portfolio: { dir: resolve(root, 'portfolio'), url: 'https://ianramospr.com', pages: ['index', '404'], budget: 150_000 },
   chao: { dir: resolve(root, 'apps/chao/public'), url: 'https://chao.ianramospr.com', pages: ['index', 'privacy', 'terms', 'support', '404'], budget: 500_000 },
+  // Budget covers the cocktail photos; videos (.mp4) are not counted.
+  bartender: { dir: resolve(root, 'apps/bartender/public'), url: 'https://bartender.ianramospr.com', pages: ['index', '404'], budget: 2_000_000 },
 };
 
 const read = (dir, path) => readFile(resolve(dir, path), 'utf8');

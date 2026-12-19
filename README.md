@@ -13,6 +13,7 @@ connected to `main`, with an empty build command:
 | --- | --- | --- | --- |
 | `portfolio/` | `ianramospr` | `portfolio` | ianramospr.com |
 | `apps/chao/public/` | `chao-ianramospr` | `apps/chao/public` | chao.ianramospr.com |
+| `apps/bartender/public/` | `bartender-ianramospr` | `apps/bartender/public` | bartender.ianramospr.com |
 
 Each folder has its own `_headers` (security headers) and `404.html`. Chao's
 `_redirects` sends `/download` to the App Store.
@@ -22,3 +23,12 @@ and the legal pages.
 
 To add an app: create `apps/<slug>/public/`, add it to `sites` in
 `tests/websites.test.mjs`, and create a new Pages project with that output folder.
+
+Bartender photos go in `apps/bartender/public/assets/fotos/` as `.webp` (4:5), videos in
+`assets/videos/` as `.mp4` under 25 MB (the Cloudflare Pages per-file limit). Swap each
+`pendiente.svg` placeholder in `index.html` for the real file.
+
+```html
+<video controls preload="metadata" playsinline poster="/assets/videos/mojito.webp" src="/assets/videos/mojito.mp4"></video>
+<a class="button" href="/assets/certificado.pdf">Descargar certificado (PDF)</a>
+```
