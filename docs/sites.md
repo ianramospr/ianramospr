@@ -1,0 +1,29 @@
+# Sites in this repo
+
+Plain static files, no build step. Each folder is its own Cloudflare Pages project,
+connected to `main`, with an empty build command:
+
+| Folder | Pages project | Output directory | Domain |
+| --- | --- | --- | --- |
+| `portfolio/` | `ianramospr` | `portfolio` | ianramospr.com |
+| `apps/chao/public/` | `chao-ianramospr` | `apps/chao/public` | chao.ianramospr.com |
+| `apps/bartender/public/` | `bartender-ianramospr` | `apps/bartender/public` | bartender.ianramospr.com |
+
+Each folder has its own `_headers` (security headers) and `404.html`. Chao's
+`_redirects` sends `/download` to the App Store.
+
+Run `npm test` (Node 22+) before pushing. It checks links, page weight, headers
+and the legal pages.
+
+To add an app: create `apps/<slug>/public/`, add it to `sites` in
+`tests/websites.test.mjs`, and create a new Pages project with that output folder.
+
+Bartender photos go in `apps/bartender/public/assets/fotos/` as `.webp` (4:5, metadata
+stripped). Videos go in `assets/videos/` as `.mp4` under 25 MB (the Cloudflare Pages
+per-file limit), listed in the cocktails section as:
+
+```html
+<ul class="videos" role="list">
+  <li><video controls preload="metadata" playsinline poster="/assets/videos/clip.webp" src="/assets/videos/clip.mp4"></video></li>
+</ul>
+```
