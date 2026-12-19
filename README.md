@@ -24,11 +24,12 @@ and the legal pages.
 To add an app: create `apps/<slug>/public/`, add it to `sites` in
 `tests/websites.test.mjs`, and create a new Pages project with that output folder.
 
-Bartender photos go in `apps/bartender/public/assets/fotos/` as `.webp` (4:5), videos in
-`assets/videos/` as `.mp4` under 25 MB (the Cloudflare Pages per-file limit). Swap each
-`pendiente.svg` placeholder in `index.html` for the real file.
+Bartender photos go in `apps/bartender/public/assets/fotos/` as `.webp` (4:5, metadata
+stripped). Videos go in `assets/videos/` as `.mp4` under 25 MB (the Cloudflare Pages
+per-file limit), listed in the cocktails section as:
 
 ```html
-<video controls preload="metadata" playsinline poster="/assets/videos/mojito.webp" src="/assets/videos/mojito.mp4"></video>
-<a class="button" href="/assets/certificado.pdf">Descargar certificado (PDF)</a>
+<ul class="videos" role="list">
+  <li><video controls preload="metadata" playsinline poster="/assets/videos/clip.webp" src="/assets/videos/clip.mp4"></video></li>
+</ul>
 ```

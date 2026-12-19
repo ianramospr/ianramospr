@@ -57,6 +57,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .card { background: var(--surface); border-radius: 12px; padding: 1.5rem; }
 .card h3 { font-size: 1.75rem; margin: .4rem 0 .6rem; }
 .card p:last-child { color: var(--muted); }
+.card .meta { color: var(--accent); font-size: .875rem; margin-bottom: .5rem; }
 .sub { font-size: 1.25rem; margin: 2.5rem 0 1rem; }
 .sub--first { margin-top: 0; }
 .about__photo { width: min(100%, 18rem); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; margin-top: 1rem; }
@@ -71,7 +72,8 @@ figcaption { font-size: .875rem; color: var(--muted); margin-top: .6rem; }
 figcaption strong { display: block; color: var(--text); font-weight: 500; }
 
 /* CERTIFICATE */
-.certificate { max-width: 34rem; }
+.certificate { max-width: 40rem; }
+.certificate .button { margin-top: 1rem; }
 .certificate img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
 
 /* CONTACT */

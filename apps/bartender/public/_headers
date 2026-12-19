@@ -4,3 +4,6 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+# Browser PDF viewers refuse to render under default-src 'none'; the PDF is static, no script.
+/assets/*.pdf
+  ! Content-Security-Policy
