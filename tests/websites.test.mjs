@@ -75,6 +75,11 @@ test('portfolio: share previews use absolute URLs', async () => {
     assert.match(html, new RegExp(`(?:property|name)="${tag}" content="https://ianramospr\\.com/`), tag);
   }
   assert.match(html, /rel="canonical" href="https:\/\/ianramospr\.com\/"/);
+  assert.match(html, /<title>Ian Ramos — El inventor digital<\/title>/);
+  // The image those tags point at exists and is 1200 × 630 (PNG width/height live at bytes 16–23).
+  const image = html.match(/property="og:image" content="https:\/\/ianramospr\.com\/([^"]+)"/)[1];
+  const png = await readFile(resolve(sites.portfolio.dir, image));
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], image);
 });
 
 test('portfolio: content is only hidden when the reveal script runs', async () => {
