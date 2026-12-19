@@ -30,7 +30,8 @@
   <link rel="canonical" href="https://ianramospr.com/" />
   <link rel="preload" href="/Assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/Assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css" />
+  <!-- Bump ?v= whenever style.css changes: browsers cache it for 4 hours. -->
+  <link rel="stylesheet" href="style.css?v=2" />
   <script src="main.js"></script>
 </head>
 
@@ -47,8 +48,8 @@
 
   <!-- HERO -->
   <main class="hero" aria-labelledby="hero-heading">
+    <p class="hero__eyebrow reveal">Ian Ramos</p>
     <h1 class="hero__heading" id="hero-heading">
-      <span class="hero__name reveal">Ian Ramos</span>
       <span class="reveal delay-1">El inventor digital.</span>
     </h1>
     <p class="hero__sub reveal delay-2">
